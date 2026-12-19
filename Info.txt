@@ -1,0 +1,5 @@
+Cấu hình máy 
+Tên chip : Apple M2
+Số P-core : 4
+Số E-core : 4
+Dung lượng RAM : 16gb
