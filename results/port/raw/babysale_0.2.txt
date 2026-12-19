@@ -9,7 +9,7 @@ Số pattern độ dài 2: 15
 Kích thước stack/queue lớn nhất: 10
 Số pattern loại bỏ bởi BET: 70
 Số pattern không thể loại bỏ bởi BET: 425
-aa	ab	ac	ad	ba	bc	ca	cb	cc	cd	cf	da	dc	dd	fc	Thời gian: 194 ms
+aa	ab	ac	ad	ba	bc	ca	cb	cc	cd	cf	da	dc	dd	fc	Thời gian: 181 ms
 Tất cả rule đồng xuất hiện (CoR):
 98
 aa:  5348
