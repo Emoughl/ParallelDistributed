@@ -1,7 +1,7 @@
 Dataset : GAMESALE
 Tham số : mingap=0 maxgap=8 mincf=0.12 prefix=d
 Bản     : omp, 4 thread
-Kết quả : 2618 ms, 4211 CoR, 2214 MCoR
+Kết quả : 2798 ms, 4211 CoR, 2214 MCoR
 
 Type   Pattern              Support
 -----  ------------------  --------
