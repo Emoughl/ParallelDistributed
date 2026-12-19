@@ -1,0 +1,170 @@
+---------------------------------------------------------------------------
+Please input file name:Please input min gap and max gap:Please input min confidence:Please input prefix string:candidate=98
+Filter: 1350
+noFilter: 425700
+support:6963
+Số item: 6
+Số item phổ biến (frequent): 5
+Số pattern độ dài 2: 15
+Kích thước stack/queue lớn nhất: 10
+Số pattern loại bỏ bởi BET: 70
+Số pattern không thể loại bỏ bởi BET: 425
+aa	ab	ac	ad	ba	bc	ca	cb	cc	cd	cf	da	dc	dd	fc	Thời gian: 194 ms
+Tất cả rule đồng xuất hiện (CoR):
+98
+aa:  5348
+ab:  1564
+ac:  4475
+ad:  2935
+ada:  2068
+adc:  2308
+add:  2001
+adda:  1415
+addc:  1610
+addcc:  1488
+adca:  1780
+adcc:  2134
+adcd:  1413
+adcca:  1745
+adccc:  1956
+adccca:  1615
+adcccc:  1763
+adcccca:  1430
+adccccc:  1585
+adcccccc:  1409
+adaa:  1593
+adac:  1481
+aca:  2989
+acc:  4130
+acd:  2141
+acda:  1531
+acdc:  1535
+acca:  2908
+accc:  3748
+accd:  2003
+accda:  1431
+accca:  2661
+acccc:  3348
+acccd:  1799
+acccca:  2352
+accccc:  2969
+accccd:  1560
+accccca:  2048
+acccccc:  2597
+acccccca:  1774
+accccccc:  2257
+accccccca:  1528
+acccccccc:  1943
+accccccccc:  1639
+acccccaa:  1461
+accccaa:  1703
+acccaa:  1939
+acccac:  1448
+accaa:  2150
+accac:  1665
+accacc:  1461
+accaaa:  1470
+acaa:  2231
+acac:  1787
+acaca:  1408
+acacc:  1588
+acaaa:  1553
+aaa:  3990
+aac:  3317
+aad:  2214
+aada:  1585
+aadc:  1726
+aadd:  1497
+aadcc:  1591
+aadccc:  1452
+aaca:  2302
+aacc:  3062
+aacd:  1643
+aacca:  2266
+aaccc:  2785
+aaccd:  1556
+aaccca:  2079
+aacccc:  2496
+aacccd:  1404
+aacccca:  1832
+aaccccc:  2217
+aaccccca:  1604
+aacccccc:  1939
+aaccccccc:  1675
+aacccccccc:  1439
+aacccaa:  1532
+aaccaa:  1683
+aacaa:  1720
+aaaa:  2940
+aaac:  2387
+aaad:  1575
+aaaca:  1702
+aaacc:  2199
+aaacca:  1682
+aaaccc:  1975
+aaaccca:  1516
+aaacccc:  1763
+aaaccccc:  1558
+aaaaa:  2146
+aaaac:  1711
+aaaacc:  1564
+aaaaccc:  1395
+aaaaaa:  1547
+98
+
+
+Rule tối đại (MCoR):
+47
+addcc:  1
+adda:  1
+adcd:  1
+adcccccc:  1
+adcccca:  1
+adccca:  1
+adcca:  1
+adca:  1
+adac:  1
+adaa:  1
+acdc:  1
+acda:  1
+accda:  1
+acccd:  1
+accccd:  1
+accccccccc:  1
+accccccca:  1
+acccccca:  1
+acccccaa:  1
+accccaa:  1
+acccac:  1
+acccaa:  1
+accacc:  1
+accaaa:  1
+acacc:  1
+acaca:  1
+acaaa:  1
+ab:  1
+aadd:  1
+aadccc:  1
+aada:  1
+aacd:  1
+aaccd:  1
+aacccd:  1
+aacccccccc:  1
+aaccccca:  1
+aacccca:  1
+aacccaa:  1
+aaccaa:  1
+aacaa:  1
+aaad:  1
+aaaccccc:  1
+aaaccca:  1
+aaacca:  1
+aaaca:  1
+aaaaccc:  1
+aaaaaa:  1
+47
+
+
+6
+5
+15

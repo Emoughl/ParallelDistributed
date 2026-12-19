@@ -1,0 +1,7 @@
+bin/
+DataSets
+results/verify/
+.venv/
+.github/
+.DS_Store
+__pycache__/
