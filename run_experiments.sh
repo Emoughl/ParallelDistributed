@@ -13,9 +13,9 @@ CSV=results/experiments/timings.csv
 echo "version,workload,workers,run,ms" > $CSV
 
 # Sửa mincf (cột thứ 4) sau khi dò ngưỡng để bản tuần tự chạy ~30 phút
-WL_A="MSNBC6 0 8 0.05 a"
-WL_B="GAMESALE 0 8 0.12 d"
-WL_C="MOVIE 0 8 0.2 d"
+WL_A="MSNBC6 0 8 0.014 a"
+WL_B="GAMESALE 0 8 0.057 d"
+WL_C="MOVIE 0 8 0.104 d"
 ms() { grep -a -E -o '(时间：|Thời gian: )[0-9]+' | grep -o '[0-9]*$'; }
 
 for wl in ${WL:-A B C}; do
