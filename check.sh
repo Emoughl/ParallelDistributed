@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 # So bản song song với bản tuần tự: kết quả có giống không, nhanh hơn bao nhiêu
 # Dùng:  ./check.sh omp                     GAMESALE 0 8 0.12 d, 4 thread, chạy 3 lần
-#        ./check.sh mpi                     như trên với 4 process
-#        N=2 R=5 ./check.sh omp MSNBC6 0 8 0.05 a    tự chọn số worker, số lần, cấu hình
+#        N=2 R=5 ./check.sh omp MSNBC6 0 8 0.05 a    tự chọn số thread, số lần, cấu hình
 set -u
 cd "$(dirname "$0")"
 VER=${1:-}
-case $VER in omp|mpi|hybrid) ;; *) sed -n '3,5p' "$0"; exit 1;; esac
+case $VER in omp) ;; *) sed -n '3,4p' "$0"; exit 1;; esac
 shift
 [ $# -ge 5 ] || set -- GAMESALE 0 8 0.12 d
 R=${R:-3}

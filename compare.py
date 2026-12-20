@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #So 2 file output của chương trình MCoR-Miner: tập CoR và tập MCoR (kèm support) có giống nhau không.
-#Thứ tự không quan trọng (bản MPI in theo thứ tự khác).
+#Thứ tự không quan trọng.
 #Dùng: python3 compare.py out_goc.txt out_moi.txt
 
 import sys

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Build một hoặc nhiều bản từ src/ vào bin/
 # Dùng:  ./build.sh port     build src/mcor_port.cpp -> bin/mcor_port
-#        ./build.sh omp      (tương tự: prof, omp, mpi, hybrid)
+#        ./build.sh omp      build src/mcor_omp.cpp -> bin/mcor_omp
 #        ./build.sh          build mọi bản đang có trong src/
-# macOS cần: brew install libomp open-mpi
+# macOS cần: brew install libomp
 cd "$(dirname "$0")"
 mkdir -p bin
 if [ "$(uname)" = "Darwin" ]; then
@@ -18,8 +18,6 @@ build() {
   [ -f src/mcor_$1.cpp ] || { echo "--  chưa có src/mcor_$1.cpp"; return 1; }
   case $1 in
     omp)    cmd="$CXX $FLAGS -o bin/mcor_$1 src/mcor_$1.cpp $OMP" ;;
-    mpi)    cmd="mpicxx $FLAGS -o bin/mcor_$1 src/mcor_$1.cpp" ;;
-    hybrid) cmd="mpicxx $FLAGS -o bin/mcor_$1 src/mcor_$1.cpp $OMP" ;;
     *)      cmd="$CXX $FLAGS -o bin/mcor_$1 src/mcor_$1.cpp" ;;
   esac
   if $cmd; then echo "ok  bin/mcor_$1"; else echo "LỖI khi build src/mcor_$1.cpp"; return 1; fi
