@@ -1,6 +1,0 @@
-GAMESALE (0 8 0.12 d, race): 2774 ms, 4175 CoR, 2190 MCoR -> results/race/gamesale_0.12.txt, results/race/gamesale_0.12.csv
-GAMESALE (0 8 0.12 d, race): 2703 ms, 4181 CoR, 2188 MCoR -> results/race/gamesale_0.12.txt, results/race/gamesale_0.12.csv
-GAMESALE (0 8 0.12 d, race): 2405 ms, 4186 CoR, 2194 MCoR -> results/race/gamesale_0.12.txt, results/race/gamesale_0.12.csv
-GAMESALE (0 8 0.12 d, race): 2437 ms, 4197 CoR, 2206 MCoR -> results/race/gamesale_0.12.txt, results/race/gamesale_0.12.csv
-GAMESALE (0 8 0.12 d, race): 2571 ms, 4180 CoR, 2189 MCoR -> results/race/gamesale_0.12.txt, results/race/gamesale_0.12.csv
-GAMESALE (0 8 0.12 d, omp, 4 thread): 2798 ms, 4211 CoR, 2214 MCoR -> results/omp/gamesale_0.12.txt, results/omp/gamesale_0.12.csv

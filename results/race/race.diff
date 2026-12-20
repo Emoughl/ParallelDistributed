@@ -1,4 +1,0 @@
-355c355
-< 	#pragma omp parallel for schedule(dynamic, chunk) reduction(+:sup, sk, nsk)
----
-> 	#pragma omp parallel for schedule(dynamic, chunk)
