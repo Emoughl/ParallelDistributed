@@ -55,8 +55,8 @@ def finish(fig, ax, values, path):
     plt.close(fig)
 
 
-line_a = dict(color="blue", marker="s", markerfacecolor="white", lw=1.5)
-line_b = dict(color="red", marker="o", markerfacecolor="white", lw=1.5)
+line_a = dict(color="blue", marker="s", markerfacecolor="white", lw=1.5, clip_on=False, zorder=3)
+line_b = dict(color="red", marker="o", markerfacecolor="white", lw=1.5, clip_on=False, zorder=3)
 
 df = pd.read_csv(f"{OUT}/timings.csv").dropna()
 g = df.groupby(["version", "dataset", "mincf", "threads"], as_index=False)["ms"].median()
