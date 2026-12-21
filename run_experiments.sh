@@ -43,7 +43,8 @@ for b in mcor_port mcor_omp; do [ -x bin/$b ] || { echo "Chưa có bin/$b, chạ
 [ "${FRESH:-0}" = 1 ] && rm -f $CSV
 [ -f $CSV ] || echo "version,dataset,mincf,threads,ms" > $CSV
 
-ms() { grep -a -E -o 'Thời gian: [0-9]+' | grep -o '[0-9]*$'; }
+# Lấy số ms từ dòng "Thời gian: N ms". So khớp phần ASCII "gian: " với LC_ALL=C để tránh lỗi ký tự có dấu trên grep của macOS.
+ms() { LC_ALL=C grep -a -o 'gian: [0-9][0-9]*' | head -1 | sed 's/[^0-9]//g'; }
 hms() { awk -v s="$1" 'BEGIN { s = int(s); if (s >= 3600) printf "%dh%02dm", s / 3600, s % 3600 / 60; else printf "%d:%02d", s / 60, s % 60 }'; }
 
 # Ước tính số giây của một lần chạy (dataset, mincf, số luồng; 0 = tuần tự), lấy từ các lần đã đo khi dò ngưỡng:
@@ -90,7 +91,7 @@ bar() {   # bar số_giây_lần_hiện_tại ước_tính_lần_hiện_tại nh
 }
 
 run1() {   # run1 dataset mingap maxgap prefix mincf threads   (threads = 0 -> bản tuần tự)
-  local ds=$1 a=$2 b=$3 p=$4 c=$5 t=$6 v label r e t0 el old tmp pid last
+  local ds=$1 a=$2 b=$3 p=$4 c=$5 t=$6 v label r e t0 el old tmp pid last rc fail
   n=$((n + 1))
   e=$(est $ds $c $t)
   if [ "$t" = 0 ]; then v=sequential; label="tuần tự"; t=1; else v=openmp; label="OpenMP $t luồng"; fi
@@ -115,7 +116,12 @@ run1() {   # run1 dataset mingap maxgap prefix mincf threads   (threads = 0 -> b
     sleep 1
   done
   wait $pid
+  rc=$?
   r=$(ms < $tmp)
+  if [ -z "$r" ]; then   # giữ lại đầu và cuối output để xem lỗi
+    fail=$OUT/fail_${ds}_${c}_${t}.txt
+    { echo "exit code: $rc"; echo "size: $(wc -c < $tmp) bytes"; echo "--- đầu"; head -c 3000 $tmp; echo; echo "--- cuối"; tail -c 3000 $tmp; } > $fail
+  fi
   rm -f $tmp
   el=$(( $(date +%s) - t0 ))
   DONE_SEC=$((DONE_SEC + el)); DONE_EST=$((DONE_EST + e))
@@ -124,7 +130,7 @@ run1() {   # run1 dataset mingap maxgap prefix mincf threads   (threads = 0 -> b
     echo "$v,$ds,$c,$t,$r" >> $CSV
     echo "$(date +%H:%M:%S) [$n/$TOTAL] $ds mincf=$c $label: $r ms ($(hms $((r / 1000))))"
   else
-    echo "$(date +%H:%M:%S) [$n/$TOTAL] $ds mincf=$c $label: LỖI, không đọc được thời gian"
+    echo "$(date +%H:%M:%S) [$n/$TOTAL] $ds mincf=$c $label: LỖI (exit $rc), không đọc được thời gian, xem $fail"
   fi
 }
 
